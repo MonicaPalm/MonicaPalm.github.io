@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mónica — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Unbounded:wght@200;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Mi <span class="dot">✦</span> portafolio</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">sobre mí</a></li>
+    <li><a href="#projects">proyectos</a></li>
+    <li><a href="#services">servicios</a></li>
+    <li><a href="#contact">contacto</a></li>
+  </ul>
+  <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+<!-- Overlay menú móvil -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- HERO — una columna, mandala detrás del texto -->
+<section id="hero">
+
+  <!-- Mandala de fondo — absolutamente posicionado, detrás del texto -->
+  <div class="hero-mandala" aria-hidden="true">
+    <svg viewBox="0 0 430 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Anillos fondo -->
+      <circle cx="215" cy="240" r="200" fill="none" stroke="#EDD8C0" stroke-width="0.5" opacity=".2"/>
+      <circle cx="215" cy="240" r="155" fill="none" stroke="#C8DDD8" stroke-width="0.5" opacity=".18"/>
+      <circle cx="215" cy="240" r="110" fill="none" stroke="#EDD8C0" stroke-width="0.5" opacity=".15"/>
+
+      <!-- ANILLO EXTERIOR — muy transparente -->
+      <g opacity=".18">
+        <polygon points="215,100 241,113 215,126 189,113" fill="#EDD8C0"/>
+        <polygon points="267,126 293,139 267,152 241,139" fill="#9BBFB2"/>
+        <polygon points="319,165 345,178 319,191 293,178" fill="#EDD8C0"/>
+        <polygon points="293,201 319,214 293,227 267,214" fill="#F2C4C0"/>
+        <polygon points="267,240 293,253 267,266 241,253" fill="#EDD8C0"/>
+        <polygon points="215,266 241,279 215,292 189,279" fill="#9BBFB2"/>
+        <polygon points="163,240 189,253 163,266 137,253" fill="#EDD8C0"/>
+        <polygon points="137,201 163,214 137,227 111,214" fill="#F2C4C0"/>
+        <polygon points="111,165 137,178 111,191  85,178" fill="#EDD8C0"/>
+        <polygon points="163,126 189,139 163,152 137,139" fill="#9BBFB2"/>
+        <polygon points="241,113 267,126 241,139 215,126" fill="#D9BFA2"/>
+        <polygon points="189,113 215,126 189,139 163,126" fill="#D9BFA2"/>
+      </g>
+
+      <!-- ANILLO MEDIO — pétalos iso con volumen -->
+      <g opacity=".55">
+        <!-- pétalo arriba sage -->
+        <polygon points="215,162 241,175 215,188 189,175" fill="#9BBFB2"/>
+        <polygon points="189,175 215,188 215,201 189,188" fill="#7AADA0" opacity=".6"/>
+        <polygon points="215,188 241,175 241,188 215,201" fill="#9BBFB2" opacity=".5"/>
+        <!-- pétalo arriba-der arena -->
+        <polygon points="241,175 267,188 241,201 215,188" fill="#EDD8C0"/>
+        <polygon points="215,188 241,201 241,214 215,201" fill="#C5A882" opacity=".6"/>
+        <polygon points="241,201 267,188 267,201 241,214" fill="#D9BFA2" opacity=".5"/>
+        <!-- pétalo der rosa -->
+        <polygon points="241,201 267,214 241,227 215,214" fill="#F2C4C0"/>
+        <polygon points="215,214 241,227 241,240 215,227" fill="#E8A89E" opacity=".5"/>
+        <polygon points="241,227 267,214 267,227 241,240" fill="#F2C4C0" opacity=".4"/>
+        <!-- pétalo abajo-der sage -->
+        <polygon points="215,227 241,240 215,253 189,240" fill="#9BBFB2"/>
+        <polygon points="189,240 215,253 215,266 189,253" fill="#7AADA0" opacity=".5"/>
+        <polygon points="215,253 241,240 241,253 215,266" fill="#9BBFB2" opacity=".4"/>
+        <!-- pétalo abajo-izq arena -->
+        <polygon points="189,227 215,240 189,253 163,240" fill="#EDD8C0"/>
+        <polygon points="163,240 189,253 189,266 163,253" fill="#C5A882" opacity=".55"/>
+        <polygon points="189,253 215,240 215,253 189,266" fill="#D9BFA2" opacity=".45"/>
+        <!-- pétalo izq rosa -->
+        <polygon points="163,201 189,214 163,227 137,214" fill="#F2C4C0"/>
+        <polygon points="137,214 163,227 163,240 137,227" fill="#E8A89E" opacity=".45"/>
+        <polygon points="163,227 189,214 189,227 163,240" fill="#F2C4C0" opacity=".35"/>
+        <!-- pétalo arriba-izq sage -->
+        <polygon points="189,175 215,188 189,201 163,188" fill="#9BBFB2"/>
+        <polygon points="163,188 189,201 189,214 163,201" fill="#7AADA0" opacity=".5"/>
+        <polygon points="189,201 215,188 215,201 189,214" fill="#9BBFB2" opacity=".45"/>
+      </g>
+
+      <!-- NÚCLEO — cubo iso luminoso -->
+      <g opacity=".9">
+        <polygon points="215,214 241,227 215,240 189,227" fill="#F5EDE3"/>
+        <polygon points="189,227 215,240 215,253 189,240" fill="#C5A882"/>
+        <polygon points="215,240 241,227 241,240 215,253" fill="#D9BFA2"/>
+        <polygon points="215,220 228,226 215,232 202,226" fill="none" stroke="#D9BFA2" stroke-width="1" opacity=".6"/>
+      </g>
+
+      <!-- Flores del núcleo -->
+      <g class="sway-l" style="transform-origin:189px 240px">
+        <line x1="189" y1="240" x2="172" y2="260" stroke="#9BBFB2" stroke-width="1.1"/>
+        <line x1="172" y1="260" x2="156" y2="282" stroke="#9BBFB2" stroke-width=".9"/>
+        <line x1="156" y1="282" x2="144" y2="306" stroke="#9BBFB2" stroke-width=".7"/>
+        <ellipse cx="177" cy="255" rx="5" ry="2.5" fill="#9BBFB2" opacity=".6" transform="rotate(-42,177,255)"/>
+        <ellipse cx="162" cy="277" rx="4" ry="2"   fill="#9BBFB2" opacity=".5" transform="rotate(-38,162,277)"/>
+        <circle cx="144" cy="306" r="3.5" fill="#F2C4C0" opacity=".9"/>
+        <circle cx="143" cy="305" r="1.8" fill="white"   opacity=".85"/>
+        <circle cx="156" cy="285" r="2.5" fill="#F2C4C0" opacity=".7"/>
+      </g>
+      <g class="sway-r" style="transform-origin:241px 240px">
+        <line x1="241" y1="240" x2="258" y2="260" stroke="#9BBFB2" stroke-width="1.1"/>
+        <line x1="258" y1="260" x2="274" y2="282" stroke="#9BBFB2" stroke-width=".9"/>
+        <line x1="274" y1="282" x2="286" y2="306" stroke="#9BBFB2" stroke-width=".7"/>
+        <ellipse cx="253" cy="255" rx="5" ry="2.5" fill="#9BBFB2" opacity=".6" transform="rotate(42,253,255)"/>
+        <ellipse cx="268" cy="277" rx="4" ry="2"   fill="#9BBFB2" opacity=".5" transform="rotate(38,268,277)"/>
+        <circle cx="286" cy="306" r="3.5" fill="#F2C4C0" opacity=".9"/>
+        <circle cx="287" cy="305" r="1.8" fill="white"   opacity=".85"/>
+        <circle cx="274" cy="285" r="2.5" fill="#F2C4C0" opacity=".7"/>
+      </g>
+      <g class="sway-s" style="transform-origin:189px 227px">
+        <line x1="189" y1="227" x2="168" y2="210" stroke="#9BBFB2" stroke-width=".9"/>
+        <line x1="168" y1="210" x2="150" y2="192" stroke="#9BBFB2" stroke-width=".7"/>
+        <ellipse cx="174" cy="215" rx="4" ry="2" fill="#9BBFB2" opacity=".5" transform="rotate(35,174,215)"/>
+        <circle cx="150" cy="192" r="2.8" fill="#F2C4C0" opacity=".75"/>
+        <circle cx="149" cy="191" r="1.4" fill="white"   opacity=".7"/>
+      </g>
+      <g class="sway-l" style="transform-origin:241px 227px">
+        <line x1="241" y1="227" x2="262" y2="210" stroke="#9BBFB2" stroke-width=".9"/>
+        <line x1="262" y1="210" x2="280" y2="192" stroke="#9BBFB2" stroke-width=".7"/>
+        <ellipse cx="256" cy="215" rx="4" ry="2" fill="#9BBFB2" opacity=".5" transform="rotate(-35,256,215)"/>
+        <circle cx="280" cy="192" r="2.8" fill="#F2C4C0" opacity=".75"/>
+        <circle cx="281" cy="191" r="1.4" fill="white"   opacity=".7"/>
+      </g>
+
+      <!-- Sparkles -->
+      <polygon class="sp1" points="108,168 112,176 108,184 104,176" fill="#F2C4C0" opacity=".55"/>
+      <polygon class="sp2" points="322,168 326,176 322,184 318,176" fill="#9BBFB2"  opacity=".5"/>
+      <polygon class="sp3" points="90,252 94,260 90,268 86,260"    fill="#EDD8C0"  opacity=".45"/>
+      <polygon class="sp4" points="340,252 344,260 340,268 336,260" fill="#F2C4C0" opacity=".4"/>
+      <polygon class="sp1" points="160,330 163,337 160,344 157,337" fill="#9BBFB2"  opacity=".38"/>
+      <polygon class="sp3" points="270,330 273,337 270,344 267,337" fill="#F2C4C0" opacity=".35"/>
+
+      <!-- Figura Ida pequeña -->
+      <g transform="translate(208,335)" opacity=".65">
+        <polygon points="7,0 10,11 4,11" fill="#9BBFB2"/>
+        <circle cx="7" cy="-2.5" r="3" fill="#EDD8C0"/>
+        <line x1="7" y1="-5.5" x2="7" y2="-13" stroke="#D9BFA2" stroke-width="1"/>
+        <polygon points="7,-13 13,-10 7,-7" fill="#F2C4C0"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Texto hero — encima del mandala -->
+  <div class="hero-text">
+    <p class="hero-eyebrow">Diseño & Desarrollo Web — profesional</p>
+    <h1 class="hero-name">Hola,<br>soy <span class="accent">Mónica.</span></h1>
+    <p class="hero-tagline">Construyo experiencias web que combinan diseño cuidadoso con código que funciona de verdad.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Ver proyectos</a>
+      <a href="#contact"  class="btn btn-outline">Trabajemos juntos</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-label">Sobre mí</p>
+    <h2 class="section-title"><strong>Desarrolladora</strong><br>web.</h2>
+    <p>Soy Mónica, desarrollo aplicaciones basada en <em></em> diseño cuidadoso con código limpio para crear sitios web que no solo se ven bien, sino que funcionan para el negocio.</p>
+    <p>Me especializo en crear <span class="sage-em">presencias digitales desde cero</span>: desde la identidad visual hasta el sitio publicado. Cada proyecto es una nueva arquitectura por explorar.</p>
+    <div class="skills-grid">
+      <div class="skill-tag">HTML / CSS</div>
+      <div class="skill-tag">JavaScript</div>
+      <div class="skill-tag">WordPress</div>
+      <div class="skill-tag">Diseño Web</div>
+      <div class="skill-tag">SEO</div>
+      <div class="skill-tag">React.js</div>
+    </div>
+  </div>
+
+  <div class="about-visual reveal">
+    <div class="avatar-wrap">
+      <div class="avatar-deco">
+        <svg width="320" height="320" viewBox="0 0 320 320" fill="none">
+          <polygon points="160,18 290,83 160,148 30,83"   fill="none" stroke="#EDD8C0" stroke-width="1"   opacity=".5"/>
+          <polygon points="160,148 290,83 290,148 160,213" fill="none" stroke="#D9BFA2" stroke-width="0.5" opacity=".3"/>
+          <polygon points="30,83 160,148 160,213 30,148"   fill="none" stroke="#D9BFA2" stroke-width="0.5" opacity=".3"/>
+          <circle cx="160" cy="148" r="118" fill="none" stroke="#EDD8C0" stroke-width="0.5" opacity=".25"/>
+          <circle cx="160" cy="148" r="90"  fill="none" stroke="#9BBFB2"  stroke-width="0.5" opacity=".2"/>
+          <circle cx="30"  cy="83"  r="4" fill="#F2C4C0" opacity=".6" class="sp1"/>
+          <circle cx="290" cy="83"  r="4" fill="#9BBFB2"  opacity=".5" class="sp2"/>
+          <circle cx="160" cy="18"  r="3" fill="#F2C4C0" opacity=".5" class="sp3"/>
+          <circle cx="160" cy="302" r="3" fill="#9BBFB2"  opacity=".4" class="sp4"/>
+          <line x1="30" y1="83" x2="12" y2="102" stroke="#9BBFB2" stroke-width="1" opacity=".4"/>
+          <ellipse cx="18" cy="96" rx="4" ry="2" fill="#9BBFB2" opacity=".4" transform="rotate(-38,18,96)"/>
+          <circle cx="12" cy="102" r="2.5" fill="#F2C4C0" opacity=".55"/>
+          <line x1="290" y1="83" x2="308" y2="102" stroke="#9BBFB2" stroke-width="1" opacity=".4"/>
+          <ellipse cx="302" cy="96" rx="4" ry="2" fill="#9BBFB2" opacity=".4" transform="rotate(38,302,96)"/>
+          <circle cx="308" cy="102" r="2.5" fill="#F2C4C0" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="avatar-frame">
+        <img src="avatar.png" alt="Mónica — diseñadora y desarrolladora web"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="avatar-placeholder">
+          <div class="avatar-initials">M</div>
+          <p class="avatar-hint">Agrega tu foto:<br><code>avatar.png</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Proyectos</p>
+  <h2 class="section-title reveal">Trabajo <strong>reciente.</strong></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-1">
+        <svg width="165" height="125" viewBox="0 0 165 125" fill="none">
+          <polygon points="82,15 122,35 82,55 42,35" fill="white" opacity=".3"/>
+          <polygon points="42,35 82,55 82,95 42,75"  fill="white" opacity=".15"/>
+          <polygon points="82,55 122,35 122,75 82,95" fill="white" opacity=".22"/>
+          <circle cx="42" cy="78" r="3" fill="white" opacity=".4"/>
+          <circle cx="38" cy="92" r="2" fill="white" opacity=".3"/>
+          <text x="82" y="114" font-family="monospace" font-size="8" fill="white" opacity=".85" text-anchor="middle" letter-spacing="2">Palma's Carpentry</text>
+        </svg>
+      </div>
+      <div class="card-overlay">
+      
+        <a href="https://palmacarpentry.com" target="_blank">Ver sitio →</a>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">WordPress · Diseño Web</p>
+        <h3 class="card-title">Palma's Carpentry</h3>
+        <p class="card-desc">Sitio web para carpintería artesanal. Diseño cálido y funcional.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-2">
+        <svg width="165" height="125" viewBox="0 0 165 125" fill="none">
+          <polygon points="82,15 122,35 82,55 42,35" fill="white" opacity=".32"/>
+          <polygon points="42,35 82,55 82,95 42,75"  fill="white" opacity=".15"/>
+          <polygon points="82,55 122,35 122,75 82,95" fill="white" opacity=".2"/>
+          <line x1="122" y1="76" x2="136" y2="92" stroke="white" stroke-width=".8" opacity=".5"/>
+          <circle cx="136" cy="92" r="2.5" fill="white" opacity=".4"/>
+          <text x="82" y="114" font-family="monospace" font-size="8" fill="white" opacity=".82" text-anchor="middle" letter-spacing="2">BRUTAL SV</text>
+        </svg>
+      </div>
+      <div class="card-overlay">
+        
+         <a href="https://heypalma.dev" target="_blank">Ver sitio →</a>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Branding · Identidad</p>
+        <h3 class="card-title">Brutal SV Studio</h3>
+        <p class="card-desc">Identidad y sitio web del estudio de diseño y desarrollo web co-fundado. En progreso.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-3">
+        <svg width="165" height="125" viewBox="0 0 165 125" fill="none">
+          <circle cx="82" cy="50" r="26" fill="none" stroke="white" stroke-width="1" opacity=".45"/>
+          <circle cx="82" cy="50" r="16" fill="white" opacity=".18"/>
+          <circle cx="58" cy="72" r="3"   fill="white" opacity=".4"/>
+          <circle cx="54" cy="86" r="2.2" fill="white" opacity=".3"/>
+          <text x="82" y="100" font-family="monospace" font-size="8" fill="white" opacity=".82" text-anchor="middle" letter-spacing="2">TU PROYECTO</text>
+          <text x="82" y="115" font-family="monospace" font-size="7" fill="white" opacity=".55" text-anchor="middle" letter-spacing="1">AQUÍ</text>
+        </svg>
+      </div>
+      <div class="card-overlay">
+        <a href="#contact">Hablemos →</a>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Disponible</p>
+        <h3 class="card-title">Tu próximo proyecto</h3>
+        <p class="card-desc">¿Tienes una idea? Me encanta colaborar en proyectos nuevos. Cuéntame qué necesitas.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label reveal">Servicios</p>
+  <h2 class="section-title reveal">¿En qué<br>puedo <span class="sage">ayudarte?</span></h2>
+  <svg class="services-deco" aria-hidden="true" width="80" height="120" viewBox="0 0 80 120" fill="none">
+    <line x1="40" y1="0"  x2="28" y2="22" stroke="#9BBFB2" stroke-width="1.2"/>
+    <line x1="28" y1="22" x2="18" y2="48" stroke="#9BBFB2" stroke-width="1"/>
+    <line x1="18" y1="48" x2="10" y2="76" stroke="#9BBFB2" stroke-width=".8"/>
+    <line x1="10" y1="76" x2="6"  y2="106" stroke="#9BBFB2" stroke-width=".6"/>
+    <ellipse cx="32" cy="18" rx="6" ry="3" fill="#9BBFB2" opacity=".7" transform="rotate(-40,32,18)"/>
+    <ellipse cx="21" cy="44" rx="5" ry="3" fill="#9BBFB2" opacity=".6" transform="rotate(-35,21,44)"/>
+    <ellipse cx="13" cy="72" rx="5" ry="2.8" fill="#9BBFB2" opacity=".5" transform="rotate(-28,13,72)"/>
+    <circle cx="6"  cy="106" r="4"   fill="#F2C4C0" opacity=".85"/>
+    <circle cx="5"  cy="105" r="2"   fill="white"   opacity=".8"/>
+    <circle cx="10" cy="80"  r="3"   fill="#F2C4C0" opacity=".7"/>
+  </svg>
+  <div class="services-list">
+    <div class="service-item reveal">
+      <span class="service-num">01</span>
+      <span class="service-name">Diseño & Desarrollo Web</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-num">02</span>
+      <span class="service-name">WordPress & CMS</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-num">03</span>
+      <span class="service-name">Páginas web funcionales</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-num">04</span>
+      <span class="service-name">SEO & Posicionamiento</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-num">05</span>
+      <span class="service-name">Landing Pages</span>
+      <span class="service-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contacto</p>
+  <h2 class="section-title">¿Empezamos<br><strong>algo nuevo?</strong></h2>
+  <p class="contact-sub">Estoy disponible para proyectos. Escríbeme.</p>
+  <div class="contact-links">
+    <a href="mailto:monicapalma@proton.me" class="contact-link main-link">Enviar correo</a>
+   <!-- <a href="https://wa.me/50300000000" target="_blank" class="contact-link">WhatsApp</a> -->
+    <a href="https://github.com/MonicaPalm"  target="_blank" class="contact-link">GitHub</a>
+   <!-- <a href="https://linkedin.com/in/tuusuario" target="_blank" class="contact-link">LinkedIn</a> -->
+  </div>
+  <svg style="margin:0 auto;display:block;opacity:.4" width="200" height="80" viewBox="0 0 200 80" fill="none">
+    <line x1="100" y1="0"  x2="78"  y2="26" stroke="#9BBFB2" stroke-width="1.1"/>
+    <line x1="78"  y1="26" x2="58"  y2="52" stroke="#9BBFB2" stroke-width=".9"/>
+    <line x1="100" y1="0"  x2="122" y2="26" stroke="#9BBFB2" stroke-width="1.1"/>
+    <line x1="122" y1="26" x2="142" y2="52" stroke="#9BBFB2" stroke-width=".9"/>
+    <ellipse cx="82"  cy="22" rx="5" ry="2.5" fill="#9BBFB2" opacity=".7" transform="rotate(-38,82,22)"/>
+    <ellipse cx="62"  cy="48" rx="4.5" ry="2.5" fill="#9BBFB2" opacity=".6" transform="rotate(-32,62,48)"/>
+    <ellipse cx="118" cy="22" rx="5"   ry="2.5" fill="#9BBFB2" opacity=".7" transform="rotate(38,118,22)"/>
+    <ellipse cx="138" cy="48" rx="4.5" ry="2.5" fill="#9BBFB2" opacity=".6" transform="rotate(32,138,48)"/>
+    <circle cx="58"  cy="52" r="4"   fill="#F2C4C0" opacity=".9"/>
+    <circle cx="57"  cy="51" r="2"   fill="white"   opacity=".8"/>
+    <circle cx="142" cy="52" r="4"   fill="#F2C4C0" opacity=".9"/>
+    <circle cx="143" cy="51" r="2"   fill="white"   opacity=".8"/>
+    <circle cx="100" cy="0"  r="3"   fill="#9BBFB2"  opacity=".6"/>
+  </svg>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Hecho con <span class="rose">♥</span></p>
+
+
+  <p>Desarrollo · Arquitectura · Personalizado <span class="sage"></span></p>
+    <p>© 2026 <span class="rose">Mónica</span> — Diseño & Desarrollo Web</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
